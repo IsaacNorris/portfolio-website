@@ -1,9 +1,14 @@
-import { scrollToSection } from '../utils/scroll';
+import { scrollToSection } from "../utils/scroll";
 
 const navLinks = [
-  { href: '#', sectionId: null, label: 'Home' },
-  { href: '#projects', sectionId: 'projects', label: 'Projects' },
-  { href: '#contact', sectionId: 'contact', label: 'Contact' },
+  // { href: '#', sectionId: null, label: 'Home' },
+  { href: "#projects", sectionId: "projects", label: "Projects" },
+  {
+    href: "https://github.com/IsaacNorris",
+    label: "GitHub",
+    external: true,
+  },
+  { href: "#contact", sectionId: "contact", label: "Contact" },
 ];
 
 function Navbar() {
@@ -24,11 +29,13 @@ function Navbar() {
         </a>
 
         <ul className="flex items-center gap-1 sm:gap-2">
-          {navLinks.map(({ href, sectionId, label }) => (
+          {navLinks.map(({ href, sectionId, label, external }) => (
             <li key={label}>
               <a
                 href={href}
-                onClick={(e) => handleNavClick(e, sectionId)}
+                onClick={external ? undefined : (e) => handleNavClick(e, sectionId)}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener noreferrer" : undefined}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white sm:px-4"
               >
                 {label}

@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    @apply font-sans;
+  }
+
   body {
     @apply bg-slate-950 text-slate-100 antialiased;
   }
